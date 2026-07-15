@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}Новая история{% endblock %}
+
+{% block content %}
+<div class="glass auth-form post-form">
+    <h2>Новая история</h2>
+    <p class="story-hint">Фото или видео — История будет видна 24 часа.</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="glass">Опубликовать</button>
+    </form>
+</div>
+{% endblock %}

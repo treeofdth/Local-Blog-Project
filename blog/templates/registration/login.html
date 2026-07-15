@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="glass auth-form">
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="glass">Войти</button>
+    </form>
+    <p class="auth-switch">Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+</div>
+{% endblock %}

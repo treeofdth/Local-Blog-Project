@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block title %}Удалить пост{% endblock %}
+
+{% block content %}
+<div class="glass auth-form">
+    <h2>Удалить пост?</h2>
+    <p>Ты точно хочешь удалить «{{ post.title }}»? Это нельзя отменить.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="glass delete-confirm-btn">Да, удалить</button>
+    </form>
+    <p class="auth-switch"><a href="{% url 'post_detail' post.id%}">Отмена, вернуть к посту</a></p>
+</div>
+{% endblock %}
